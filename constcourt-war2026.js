@@ -161,6 +161,37 @@
   function inject(host){ if (host && !host.querySelector('.w26')) host.insertAdjacentHTML('afterbegin', block()); }
   const orig = window.renderWarMode;
   if (typeof orig === 'function') window.renderWarMode = function(host){ orig.apply(this, arguments); inject(host); after(); };
+  /* banner at the top of the page (above the tab bar): latest exam, one tap to open */
+  function go(no){
+    const tab = document.querySelector('.ct-tab[data-tab="war"]');
+    if (tab) tab.click();
+    try { history.replaceState(null, '', '#war2026' + (no ? '-' + no : '')); } catch (e) {}
+    setTimeout(() => {
+      const el = document.getElementById('war2026-' + (no || '1'));
+      if (!el) return;
+      if (no) { const d = el.querySelector('details'); if (d) d.open = true; }
+      (no ? el : el.closest('.w26') || el).scrollIntoView({behavior:'smooth', block:'start'});
+    }, 120);
+  }
+  window.w26Go = go;
+  function banner(){
+    const bar = document.querySelector('.ct-tabs');
+    if (!bar || document.getElementById('w26-banner')) return;
+    const st = document.createElement('style');
+    st.textContent = '#w26-banner{border:2px solid var(--gold);border-radius:14px;background:var(--card);box-shadow:var(--shadow);padding:12px 16px;margin:0 0 14px}'
+      + '#w26-banner .t{font-weight:800;font-size:16px;color:var(--ink);margin:0 0 4px}#w26-banner .s{font-size:13px;color:var(--ink-faint);margin:0 0 10px;line-height:1.6}'
+      + '#w26-banner .b{display:flex;gap:8px;flex-wrap:wrap}#w26-banner button{cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--accent);background:var(--card);color:var(--accent)}'
+      + '#w26-banner button.main{background:var(--accent);color:#fff}#w26-banner button:hover{background:var(--accent);color:#fff}';
+    document.head.appendChild(st);
+    const div = document.createElement('div');
+    div.id = 'w26-banner';
+    div.innerHTML = '<div class="t">⚔️ ข้อสอบภาคล่าสุด · ภาค 1/2569 (สอบ 1 ธ.ค. 2569) พร้อมเฉลย</div>'
+      + '<div class="s">5 ข้อ ข้อละ 20 คะแนน · เฉลยร่างโดย NotebookLM จากคำบรรยายในคาบ · อยู่บนสุดของแท็บ ⚔️ War Mode</div>'
+      + '<div class="b"><button type="button" class="main" onclick="w26Go()">เปิดข้อสอบล่าสุดทั้งชุด</button>'
+      + W26.map(q => '<button type="button" onclick="w26Go(\'' + q.no + '\')" title="' + esc(q.title) + '">ข้อ ' + q.no + '</button>').join('') + '</div>';
+    bar.parentNode.insertBefore(div, bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner); else setTimeout(banner, 0);
   function after(){
     const m = (location.hash || '').match(/^#war2026(?:-(\d))?$/);
     if (!m) return;
