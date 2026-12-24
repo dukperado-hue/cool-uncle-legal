@@ -151,7 +151,7 @@ h1{
 /* ---------- tabs ---------- */
 .tabbar{
   display:flex;gap:6px;background:#F1EDE2;border:1px solid var(--line);
-  border-radius:999px;padding:5px;margin:20px auto 26px;max-width:560px;
+  border-radius:999px;padding:5px;margin:20px auto 26px;max-width:680px;
 }
 .tabbar button{
   flex:1;border:none;background:transparent;border-radius:999px;
@@ -486,6 +486,11 @@ footer{
   .lecture-head{gap:10px;padding:12px 12px}
   .lecture-num{width:28px;height:28px;font-size:12px}
   .lecture-body{padding:0 14px 14px 14px}
+}
+@media(max-width:640px){
+  .tabbar{flex-wrap:wrap;border-radius:16px;max-width:100%}
+  .tabbar button{flex:1 1 30%}
+  #btn-reset,#btn-sound{flex:0 0 auto}
 }
 </style>
 <meta name="description" content="ทบทวนกฎหมายนิติกรรม สัญญา และข้อกำหนดในสัญญา ประมวลกฎหมายแพ่งและพาณิชย์ บรรพ 2 — โมฆะ โมฆียะ สัญญาซื้อ-ขาย จำหน่าย ขายฝาก ยืม จ้างทำของ จ้างแรงงาน ตัวแทน นำส่ง">
@@ -2747,5 +2752,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <link rel="stylesheet" href="legal-disclaimer.css">
 <script src="legal-footer.js"></script>
 <script src="lecture-print.js"></script>
+<script src="contract-lectures.js?v=1"></script>
+<script src="lecture-tab.js?v=2"></script>
 </body>
 </html>

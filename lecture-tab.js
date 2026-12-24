@@ -53,7 +53,7 @@
   const chip = a => '<a href="codex-article-viewer.html?id='+encodeURIComponent(data.book+'_'+a)+'">ม.'+a+'</a>';
   const citeBox = c => { if(!c.length) return '';
     const full = c.filter(x => x.sum), bare = c.filter(x => !x.sum);
-    return '<b>ฎีกาที่เทียบเลขกับเอกสารแล้ว</b>' + (full.length ? '<ul>'+full.map(x => '<li><b>ฎ.'+x.no+'</b> '+x.sum+'</li>').join('')+'</ul>' : '')
+    return '<b>ฎีกาในเรื่องที่สอน (เทียบเลขกับเอกสารแล้ว)</b>' + (full.length ? '<ul>'+full.map(x => '<li><b>ฎ.'+x.no+'</b> '+x.sum+'</li>').join('')+'</ul>' : '')
       + (bare.length ? '<div class="lt-chips">'+bare.map(x => '<span>ฎ.'+x.no+'</span>').join('')+'</div>' : ''); };
   const row = l => '<div class="lt-row" id="lec-'+l.key+'">'
     + '<button type="button" class="lt-head" aria-expanded="false"><span class="lt-num">'+(l.kind==='สัมมนา'?'ส.':'')+l.n+'</span>'
