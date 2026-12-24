@@ -149,7 +149,7 @@ h1{
 
 .tabbar{
   display:flex;gap:5px;background:#F1EDE2;border:1px solid var(--line);
-  border-radius:999px;padding:5px;margin:20px auto 26px;max-width:680px;
+  border-radius:999px;padding:5px;margin:20px auto 26px;max-width:800px;
   overflow-x:auto;
 }
 .tabbar button{
@@ -481,6 +481,11 @@ footer{
 .coffee-widget a.coffee-btn:hover{transform:scale(1.04)}
 .coffee-widget p{margin:0;font-size:12px;color:var(--ink-faint);text-align:center}
 .coffee-widget .data-source-note a{color:inherit}
+@media(max-width:640px){
+  .tabbar{flex-wrap:wrap;border-radius:16px;max-width:100%}
+  .tabbar button{flex:1 1 30%}
+  #btn-reset,#btn-sound{flex:0 0 auto}
+}
 </style>
 <meta name="description" content="ทบทวนประมวลกฎหมายอาญา ภาคทั่วไป — องค์ประกอบความผิด เจตนา ประมาท เหตุยกเว้นโทษ เกมจำมาตราและแบบฝึกหัด พร้อมจุดดักข้อสอบ เตรียมสอบวิชากฎหมายอาญา">
 <meta name="keywords" content="ประมวลกฎหมายอาญา, กฎหมายอาญา, ภาคทั่วไป, องค์ประกอบความผิด, เจตนา, ประมาท, เหตุยกเว้นโทษ, เหตุลดโทษ, เกมจำมาตรา, ประมวลกฎหมายอาญา, กฎหมายอาญา, ภาคทั่วไป, องค์ประกอบความผิด, เจตนา, ประมาท, เหตุยกเว้นโทษ, เหตุลดโทษ, เกมจำมาตรา">
@@ -2419,5 +2424,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <link rel="stylesheet" href="legal-disclaimer.css">
 <script src="legal-footer.js"></script>
+<script src="crimgen-lectures.js?v=1"></script><script src="lecture-tab.js?v=2"></script>
 </body>
 </html>
