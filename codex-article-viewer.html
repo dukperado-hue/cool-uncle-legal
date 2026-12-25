@@ -2316,7 +2316,7 @@ async function loadAndRender() {
   currentNumber = id.slice(id.indexOf('_') + 1);
 
   try {
-    const res = await fetch('codex-data.json?v=20261225f');
+    const res = await fetch('codex-data.json?v=20261225g');
     if (!res.ok) throw new Error('fetch failed');
     codexData = await res.json();
   } catch (e) {
@@ -2330,7 +2330,7 @@ async function loadAndRender() {
   // try/catch: any failure here must never break the article page itself —
   // it just means no summary renders, same as an article with no entry.
   try {
-    const stRes = await fetch('atlas-provision-shorttext.json?v=20261225f');
+    const stRes = await fetch('atlas-provision-shorttext.json?v=20261225g');
     const stJson = (stRes && stRes.ok) ? await stRes.json() : {};
     shortTextIndex = (stJson && typeof stJson === 'object') ? stJson : {};
   } catch (e) { shortTextIndex = {}; }
